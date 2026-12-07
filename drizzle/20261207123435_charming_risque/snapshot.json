@@ -1,0 +1,73 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "cfef75d6-0fe9-465d-bb95-62b2fbe9c46f",
+  "prevIds": [
+    "e75e32cb-11fd-45d7-8ecc-5ebfa38c18a8"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sources",
+        "deleted_at"
+      ],
+      "writes": [
+        "s|col|public.sources.deleted_at",
+        "n|col|public.sources.deleted_at",
+        "e|col|public.sources.deleted_at"
+      ],
+      "reads": [
+        "n|tbl|public.sources",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "published_at"
+      ],
+      "writes": [
+        "s|colprop|public.articles.published_at.type",
+        "s|colprop|public.articles.published_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public",
+        "n|col|public.articles.published_at"
+      ],
+      "sqlHash": "7704d6dd2f247fce"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sources",
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"articles\",\"published_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    }
+  ]
+}

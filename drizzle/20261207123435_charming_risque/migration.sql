@@ -1,0 +1,2 @@
+ALTER TABLE "sources" ADD COLUMN "deleted_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "articles" ALTER COLUMN "published_at" SET DATA TYPE timestamp with time zone USING "published_at"::timestamp with time zone;
