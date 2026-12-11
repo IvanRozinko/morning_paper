@@ -23,7 +23,7 @@ export class DatabaseExceptionFilter implements ExceptionFilter {
             })
         }
 
-        Logger.error(exception.message, exception.stack);
+        Logger.error(exception.cause?.message, exception.message, exception.stack);
         return response.status(500).json({
             statusCode: 500,
             message: 'Internal server error',

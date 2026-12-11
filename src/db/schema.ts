@@ -1,4 +1,4 @@
-import { integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { date, integer, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
 
 export const sources = pgTable('sources', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(), 
@@ -6,7 +6,6 @@ export const sources = pgTable('sources', {
   url: text().notNull().unique(),
   deletedAt: timestamp('deleted_at', { withTimezone: true })
 });
-export type Source = typeof sources.$inferSelect; 
 
 export const articles = pgTable('articles', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -16,4 +15,20 @@ export const articles = pgTable('articles', {
   sourceId: integer('source_id').notNull().references(() => sources.id),
 });
 
+export const digests = pgTable('digests', {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  edition: date().notNull().unique(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+});
+
+export const digest_articles = pgTable('digest_articles', {
+  digestId: integer('digest_id').notNull().references(() => digests.id, { onDelete: 'cascade' }),
+  articleId: integer('article_id').notNull().references(() => articles.id)
+}, (t) => [primaryKey({ columns: [t.digestId, t.articleId] })]);
+
+
+
 export type Article = typeof articles.$inferSelect;
+export type Source = typeof sources.$inferSelect; 
+export type Digests = typeof digests.$inferInsert;
+export type DigestArticles = typeof digest_articles.$inferInsert;

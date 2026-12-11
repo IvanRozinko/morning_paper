@@ -1,0 +1,255 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6cbe8276-4c53-4eed-a2ca-89ab5eeffc04",
+  "prevIds": [
+    "cfef75d6-0fe9-465d-bb95-62b2fbe9c46f"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "digest_articles"
+      ],
+      "writes": [
+        "s|tbl|public.digest_articles",
+        "n|tbl|public.digest_articles",
+        "e|tbl|public.digest_articles",
+        "n|rel|public.digest_articles",
+        "n|type|public.digest_articles",
+        "n|rel|public.digest_articles_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "digests"
+      ],
+      "writes": [
+        "s|tbl|public.digests",
+        "n|tbl|public.digests",
+        "e|tbl|public.digests",
+        "n|rel|public.digests",
+        "n|type|public.digests",
+        "n|rel|public.digests_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "digest_articles"
+      ],
+      "writes": [
+        "s|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "n|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "e|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "n|con|public.digest_articles.digest_articles_digest_id_digests_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.digest_articles",
+        "n|sch|public",
+        "n|tbl|public.digests",
+        "n|sch|public",
+        "n|col|public.digest_articles.digest_id",
+        "n|col|public.digests.id",
+        "e|uniqueness|public.digests.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "digest_articles"
+      ],
+      "writes": [
+        "s|fk|public.digest_articles.digest_articles_article_id_articles_id_fkey",
+        "n|fk|public.digest_articles.digest_articles_article_id_articles_id_fkey",
+        "e|fk|public.digest_articles.digest_articles_article_id_articles_id_fkey",
+        "n|con|public.digest_articles.digest_articles_article_id_articles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.digest_articles",
+        "n|sch|public",
+        "n|tbl|public.articles",
+        "n|sch|public",
+        "n|col|public.digest_articles.article_id",
+        "n|col|public.articles.id",
+        "e|uniqueness|public.articles.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "digest_articles",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "digests",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digest_articles",
+        "name": "digest_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digest_articles",
+        "name": "article_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digests",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "digests_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digests",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digest_articles",
+        "name": "digest_articles_digest_id_digests_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "digest_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "digests",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digest_articles",
+        "name": "digest_articles_article_id_articles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "article_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "articles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digest_articles",
+        "name": "digest_articles_pkey",
+        "columns": [
+          "digest_id",
+          "article_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digests",
+        "name": "digests_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

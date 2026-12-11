@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "bdfbc2ad-5e41-4885-8404-1f2cdc0f9d20",
+  "prevIds": [
+    "6cbe8276-4c53-4eed-a2ca-89ab5eeffc04"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "digests",
+        "edition"
+      ],
+      "writes": [
+        "s|col|public.digests.edition",
+        "n|col|public.digests.edition",
+        "e|col|public.digests.edition"
+      ],
+      "reads": [
+        "n|tbl|public.digests",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "digests"
+      ],
+      "writes": [
+        "s|uq|public.digests.digests_edition_key",
+        "n|uq|public.digests.digests_edition_key",
+        "e|uq|public.digests.digests_edition_key",
+        "n|con|public.digests.digests_edition_key",
+        "n|rel|public.digests_edition_key"
+      ],
+      "reads": [
+        "n|tbl|public.digests",
+        "n|sch|public",
+        "n|col|public.digests.edition"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digests",
+        "name": "edition",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "digests",
+        "name": "digests_edition_key",
+        "nameExplicit": false,
+        "columns": [
+          "edition"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "digest_articles" DROP CONSTRAINT "digest_articles_digest_id_digests_id_fkey", ADD CONSTRAINT "digest_articles_digest_id_digests_id_fkey" FOREIGN KEY ("digest_id") REFERENCES "digests"("id") ON DELETE CASCADE;

@@ -1,0 +1,44 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "247c8f0a-afa0-48bb-ad70-f692f5f931e9",
+  "prevIds": [
+    "bdfbc2ad-5e41-4885-8404-1f2cdc0f9d20"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "digest_articles"
+      ],
+      "writes": [
+        "s|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "n|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "e|fk|public.digest_articles.digest_articles_digest_id_digests_id_fkey",
+        "n|con|public.digest_articles.digest_articles_digest_id_digests_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.digest_articles",
+        "n|sch|public",
+        "n|tbl|public.digests",
+        "n|sch|public",
+        "n|col|public.digest_articles.digest_id",
+        "n|col|public.digests.id",
+        "e|uniqueness|public.digests.id"
+      ],
+      "sqlHash": "2c6c7764e1905542"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"digest_articles\",\"digest_articles_digest_id_digests_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}

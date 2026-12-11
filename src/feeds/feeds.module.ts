@@ -7,6 +7,7 @@ import { FeedsScheduler } from './feeds.scheduler.js';
 @Module({
   controllers: [FeedsController],
   providers: [FeedsService, FeedsScheduler],
-  imports: [SourcesModule]
+  imports: [SourcesModule],
+  exports: [FeedsService]
 })
 export class FeedsModule {}

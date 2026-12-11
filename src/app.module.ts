@@ -8,6 +8,8 @@ import { validate } from './config/env.validation.js';
 import { drizzle } from 'drizzle-orm/pglite';
 import { DrizzleModule } from '@nestjs/drizzle';
 import { ScheduleModule } from '@nestjs/schedule';
+import { MorningModule } from './morning-module/morning.module.js';
+import { DigestModule } from './digest/digest.module.js';
 
 
 
@@ -27,6 +29,8 @@ import { ScheduleModule } from '@nestjs/schedule';
       })
     }),
     ScheduleModule.forRoot(),
+    MorningModule,
+    DigestModule,
   ],
 })
 export class AppModule {}
